@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六上任務｜CANVA × 數位畢冊｜龍安國小資訊旅程地圖</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .pill.pink { background: var(--accent-pink); }
+    .pill.blue { background: #DBEAFE; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      font-weight: 900;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+    .btn.green { background: var(--accent-green); }
+
+    .layout-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .unit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .unit-box {
+      background: #FFFBEB;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .unit-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .unit-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .unit-box li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #FFFDF7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      background: #DCFCE7;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #18181B;
+      cursor: pointer;
+    }
+
+    .ref-box {
+      background: #FEF9C3;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-box" id="logoBox">
+          <span class="logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="pill">六上主題</span>
+            <span class="pill pink">CANVA 設計</span>
+            <span class="pill blue">數位畢冊 × YT 匯集</span>
+          </div>
+          <h1>CANVA × 數位畢冊</h1>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./grade-5b-mbot.html">← 五下 Mbot</a>
+        <a class="btn" href="./index.html">回旅程首頁</a>
+        <a class="btn primary" href="./grade-6b-powerdirector.html">下一站：六下 威力導演 →</a>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <div>
+        <!-- 三大自製暖身單元 -->
+        <section class="panel">
+          <h2>🎨 三大自製暖身單元（快速掌握 Canva 基礎編輯）</h2>
+          <p>透過三個實作小單元讓學生在最短時間熟悉 Canva 排版、元素搭配與資訊整理，為數位畢冊打底：</p>
+
+          <div class="unit-tabs" id="unitTabs">
+            <button class="btn active" type="button" data-unit="0">1. 中秋邀請卡</button>
+            <button class="btn" type="button" data-unit="1">2. 角色立繪</button>
+            <button class="btn" type="button" data-unit="2">3. 行程表</button>
+          </div>
+
+          <div class="unit-box" id="unitBox"></div>
+        </section>
+
+        <!-- 期末數位畢冊與各班影片匯集檢核 -->
+        <section class="panel">
+          <h2>📘 數位畢業紀念冊製作與各班影片 YT 匯集檢核</h2>
+          <p>參考前一屆數位畢冊作品網站，完成本屆數位畢冊設計，並將各班影片整理上傳至 YouTube：</p>
+
+          <div class="checklist" id="checklist"></div>
+        </section>
+      </div>
+
+      <div>
+        <!-- 任務重點與標籤 -->
+        <section class="panel">
+          <h2>🎯 六上核心任務重點</h2>
+          <div class="tag-row">
+            <span class="tag">資訊</span>
+            <span class="tag">美感</span>
+            <span class="tag">設計</span>
+            <span class="tag">團隊</span>
+          </div>
+          <p><strong>基礎暖身：</strong>以中秋邀請卡、角色立繪、行程表三大自製單元快速掌握 Canva 編輯技巧。</p>
+          <p><strong>期末主軸：</strong>製作數位畢業紀念冊，並匯集各班影片上傳至 YouTube 留存分享。</p>
+        </section>
+
+        <!-- 前一屆作品參考連結 -->
+        <section class="panel">
+          <h2>🌟 前一屆數位畢冊作品參考</h2>
+          <div class="ref-box">
+            <p style="margin:0 0 10px; color:var(--ink); font-weight:800;">
+              觀摩前一屆（114 學年度）作品呈現方式與版面設計靈感：
+            </p>
+            <a class="btn primary" href="https://padlet.com/taoyuanshijiaoyuju1/114-19th-cy5vf3p8flwfsjpn" target="_blank" rel="noopener noreferrer">
+              🖼️ 開啟前一屆數位畢冊作品網站（Padlet） →
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜六上 CANVA × 數位畢冊</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+
+    const UNITS = [
+      {
+        title: "自製單元一：中秋邀請卡",
+        points: [
+          "練習主題字體搭配、節慶元素配置與主副標題層級，做出吸睛且易讀的邀請卡。",
+          "掌握時間、地點與活動亮點等關鍵資訊的版面安排。"
+        ]
+      },
+      {
+        title: "自製單元二：角色立繪",
+        points: [
+          "運用 Canva 元素、圖層前後順序、去背或造型疊加，設計具辨識度的角色立繪。",
+          "觀察色彩搭配與視覺焦點，讓角色立繪能融入後續主題或畢冊頁面。"
+        ]
+      },
+      {
+        title: "自製單元三：行程表",
+        points: [
+          "練習對齊工具、區塊或表格排列，把多段時間與活動內容整理得井然有序。",
+          "訓練資訊分類與視覺動線，為數位畢冊的多圖文排版做好準備。"
+        ]
+      }
+    ];
+
+    const CHECK_ITEMS = [
+      "觀摩前一屆數位畢冊網站（Padlet），記錄喜歡的版面與呈現亮點",
+      "完成數位畢業紀念冊頁面設計，檢查錯別字、圖片清晰度與版面平衡",
+      "彙整各班影片檔案，確認班級標示與播放順暢",
+      "將各班影片上傳至 YouTube 並整理連結或播放清單"
+    ];
+
+    let currentUnit = 0;
+    let checkedSet = new Set();
+
+    function initLogo() {
+      const box = document.getElementById("logoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function renderUnit() {
+      const u = UNITS[currentUnit];
+      document.getElementById("unitBox").innerHTML = `
+        <h3>${u.title}</h3>
+        <ul>${u.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById("checklist");
+      wrap.innerHTML = CHECK_ITEMS.map((text, idx) => {
+        const done = checkedSet.has(idx);
+        return `
+          <label class="check-item ${done ? "done" : ""}">
+            <input type="checkbox" data-chk="${idx}" ${done ? "checked" : ""} />
+            <span>${text}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("unitTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-unit]");
+      if (!btn) return;
+      currentUnit = Number(btn.dataset.unit);
+      document.querySelectorAll("#unitTabs .btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderUnit();
+    });
+
+    document.getElementById("checklist").addEventListener("change", (e) => {
+      const input = e.target.closest("input[type='checkbox'][data-chk]");
+      if (!input) return;
+      const idx = Number(input.dataset.chk);
+      if (input.checked) checkedSet.add(idx);
+      else checkedSet.delete(idx);
+      renderChecklist();
+    });
+
+    initLogo();
+    renderUnit();
+    renderChecklist();
+  </script>
+</body>
+</html>
