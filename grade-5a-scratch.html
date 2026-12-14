@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五上任務｜Scratch × 程式能力認證｜龍安國小資訊旅程地圖</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .pill.blue { background: #DBEAFE; }
+    .pill.green { background: var(--accent-green); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      font-weight: 900;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+    .btn.green { background: var(--accent-green); }
+
+    .layout-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stage-box {
+      background: #FFFBEB;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stage-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .stage-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .stage-box li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* 認證前暖身邏輯快篩 */
+    .quiz-box {
+      background: #F4F4F5;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .quiz-q {
+      font-weight: 900;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #FEF9C3;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .cert-cta {
+      background: #DCFCE7;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-box" id="logoBox">
+          <span class="logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="pill">五上主題</span>
+            <span class="pill blue">Scratch</span>
+            <span class="pill green">程式能力認證</span>
+          </div>
+          <h1>Scratch × 程式能力認證</h1>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./grade-4b-kodu.html">← 四下 Kodu</a>
+        <a class="btn" href="./index.html">回旅程首頁</a>
+        <a class="btn primary" href="./grade-5b-mbot.html">下一站：五下 Mbot →</a>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <div>
+        <!-- 互動式學習階段導覽 -->
+        <section class="panel">
+          <h2>🧩 五上 Scratch 學習與認證階段導覽</h2>
+          <p>結合課本進行 Scratch 基礎操作教學，並銜接期末「程式能力認證」挑戰。點選各階段查看任務重點：</p>
+
+          <div class="stage-tabs" id="stageTabs">
+            <button class="btn active" type="button" data-stage="0">階段一：課本基礎操作</button>
+            <button class="btn" type="button" data-stage="1">階段二：迴圈與條件邏輯</button>
+            <button class="btn" type="button" data-stage="2">階段三：認證模擬暖身</button>
+            <button class="btn" type="button" data-stage="3">階段四：期末正式認證</button>
+          </div>
+
+          <div class="stage-box" id="stageBox"></div>
+        </section>
+
+        <!-- 認證前邏輯快篩小互動 -->
+        <section class="panel">
+          <h2>⚡ 認證前邏輯快篩小測驗</h2>
+          <p>挑戰正式認證前，先試試看常見的積木條件判斷觀念：</p>
+
+          <div class="quiz-box">
+            <div class="quiz-q" id="quizQuestion"></div>
+            <div class="quiz-opts" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback">請點選一個選項檢查你的邏輯判斷！</div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <!-- 任務重點與標籤 -->
+        <section class="panel">
+          <h2>🎯 五上核心任務重點</h2>
+          <div class="tag-row">
+            <span class="tag">資訊</span>
+            <span class="tag">程式</span>
+            <span class="tag">邏輯</span>
+            <span class="tag">數學</span>
+            <span class="tag">英文</span>
+          </div>
+          <p><strong>課堂基礎：</strong>帶入課本熟悉 Scratch 積木分類、舞台坐標、迴圈、條件判斷與變數運用。</p>
+          <p><strong>期末認證：</strong>透過專屬程式能力認證系統檢核運算思維與程式實作能力。</p>
+        </section>
+
+        <!-- 串連程式能力認證網站 -->
+        <section class="panel">
+          <h2>🏅 前往程式能力認證系統</h2>
+          <div class="cert-cta">
+            <p style="margin:0 0 10px; color:var(--ink); font-weight:800;">
+              已準備好挑戰五上程式能力認證了嗎？點擊下方按鈕直接開啟認證網站：
+            </p>
+            <a class="btn primary" href="https://teacherdurant.github.io/forest-cert/" target="_blank" rel="noopener noreferrer">
+              🚀 開啟 forest-cert 程式能力認證網站 →
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜五上 Scratch × 程式能力認證</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+
+    const STAGES = [
+      {
+        title: "階段一：課本基礎教學與 Scratch 環境熟悉",
+        points: [
+          "帶入課本認識舞台坐標、角色方向與基本動作、外觀、事件積木。",
+          "練習讓角色按指令移動、說出提示或切換造型，建立程式執行的先後順序概念。"
+        ]
+      },
+      {
+        title: "階段二：重複迴圈、條件判斷與變數應用",
+        points: [
+          "運用「重複 n 次」或「重複無限次」簡化重複動作，觀察計數與規律。",
+          "搭配「如果...那麼」與感測／變數條件，處理碰撞、得分與狀態變化。"
+        ]
+      },
+      {
+        title: "階段三：認證題型模擬與除錯訓練",
+        points: [
+          "拆解題目需求：先看清楚「什麼條件發生時，角色應該做什麼事」。",
+          "遇到結果不如預期時，逐步檢查積木順序、條件是否寫反或變數有沒有歸零。"
+        ]
+      },
+      {
+        title: "階段四：期末程式能力認證挑戰",
+        points: [
+          "前往程式能力認證網站完成指定闖關與測驗任務。",
+          "完成後檢視通過項目，針對卡關題目回顧課本觀念並再次挑戰。"
+        ]
+      }
+    ];
+
+    const QUIZ = {
+      question: "在 Scratch 遊戲中，想讓角色「碰到星星時分數加 1」，最適合用哪種組合？",
+      options: [
+        { text: "A. 重複無限次 → 如果＜碰到星星＞那麼 → 變數「分數」改變 1", correct: true, msg: "答對了！持續偵測是否碰到星星，一旦成立就將分數加 1。" },
+        { text: "B. 只在按下綠旗時執行一次「分數改變 1」，完全不判斷是否碰到星星", correct: false, msg: "再想想看喔！沒有判斷是否碰到星星，也不持續偵測的話，就無法在碰到時加分。" },
+        { text: "C. 把「變數分數設為 0」放在每次碰到星星裡面", correct: false, msg: "這樣碰到星星反而會把分數清成 0，不符合加分需求喔！" }
+      ]
+    };
+
+    let currentStage = 0;
+
+    function initLogo() {
+      const box = document.getElementById("logoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function renderStage() {
+      const s = STAGES[currentStage];
+      document.getElementById("stageBox").innerHTML = `
+        <h3>${s.title}</h3>
+        <ul>${s.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+
+    function renderQuiz() {
+      document.getElementById("quizQuestion").textContent = QUIZ.question;
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = QUIZ.options.map((opt, i) => `
+        <button class="btn" type="button" data-opt="${i}">${opt.text}</button>
+      `).join("");
+
+      optsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-opt]");
+        if (!btn) return;
+        const opt = QUIZ.options[Number(btn.dataset.opt)];
+        optsEl.querySelectorAll(".btn").forEach((b) => b.classList.remove("active", "green"));
+        btn.classList.add(opt.correct ? "green" : "active");
+        document.getElementById("quizFeedback").textContent = opt.msg;
+      });
+    }
+
+    document.getElementById("stageTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-stage]");
+      if (!btn) return;
+      currentStage = Number(btn.dataset.stage);
+      document.querySelectorAll("#stageTabs .btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderStage();
+    });
+
+    initLogo();
+    renderStage();
+    renderQuiz();
+  </script>
+</body>
+</html>
