@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五下任務｜Mbot × 實際地圖關卡操練｜龍安國小資訊旅程地圖</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .pill.blue { background: #DBEAFE; }
+    .pill.green { background: var(--accent-green); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      font-weight: 900;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+    .btn.green { background: var(--accent-green); }
+
+    .layout-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .map-frame {
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F4F4F5;
+      margin-bottom: 14px;
+    }
+
+    .map-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-placeholder {
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .zone-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .zone-detail {
+      background: #FFFBEB;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .zone-detail h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .zone-detail ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .zone-detail li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .sensor-card {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px;
+      background: #FFFDF7;
+      margin-bottom: 10px;
+    }
+
+    .sensor-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .sensor-card span {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-box" id="logoBox">
+          <span class="logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="pill">五下主題</span>
+            <span class="pill green">mBot 機器人</span>
+            <span class="pill blue">地圖關卡操練</span>
+          </div>
+          <h1>Mbot × 實際地圖關卡操練</h1>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./grade-5a-scratch.html">← 五上 Scratch</a>
+        <a class="btn" href="./index.html">回旅程首頁</a>
+        <a class="btn primary" href="./grade-6a-canva.html">下一站：六上 CANVA →</a>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <!-- 左側：實際地圖與關卡任務導覽 -->
+      <section class="panel">
+        <h2>🗺️ 實際操練地圖與關卡任務導覽</h2>
+        <p>帶入課本進行 mBot 基礎教學後，在實際地圖指定關卡完成循線感測器、超音波感測器與聲音／燈光任務。點選下方區域查看關卡重點：</p>
+
+        <div class="map-frame" id="mapFrame">
+          <div class="map-placeholder" id="mapPlaceholder">
+            尚未載入地圖圖檔（可將地圖存為 <code>mbot-map.jpg</code> 或 <code>mbot-map.png</code> 上傳至儲存庫根目錄顯示）
+          </div>
+        </div>
+
+        <div class="zone-buttons" id="zoneButtons">
+          <button class="btn active" type="button" data-zone="0">出發區（A/B/C 車）</button>
+          <button class="btn" type="button" data-zone="1">花圃／栽種與暫放區</button>
+          <button class="btn" type="button" data-zone="2">飼料暫放與放置區</button>
+          <button class="btn" type="button" data-zone="3">小雞野放與大樹區</button>
+        </div>
+
+        <div class="zone-detail" id="zoneDetail"></div>
+      </section>
+
+      <!-- 右側：三大感測與回饋任務重點 -->
+      <div>
+        <section class="panel">
+          <h2>🤖 關卡三大任務重點</h2>
+          <div class="tag-row">
+            <span class="tag">資訊</span>
+            <span class="tag">工程</span>
+            <span class="tag">邏輯</span>
+            <span class="tag">分類</span>
+            <span class="tag">手作</span>
+            <span class="tag">團隊</span>
+          </div>
+
+          <div class="sensor-card">
+            <strong>🖤 循線感測器任務</strong>
+            <span>沿著地圖黑線路徑前進、轉彎與判定路線，避免偏離軌道或卡線。</span>
+          </div>
+
+          <div class="sensor-card">
+            <strong>📡 超音波感測器任務</strong>
+            <span>偵測前方距離，在指定關卡前精準停靠、避讓或執行下一步動作。</span>
+          </div>
+
+          <div class="sensor-card">
+            <strong>🔊💡 聲音與燈光任務</strong>
+            <span>抵達指定關卡時發出提示音效並亮起對應 LED 燈號，清楚回報任務完成。</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜五下 Mbot × 實際地圖關卡操練</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+    // 支援 JPG 或 PNG；若上傳其他檔名（例如 ./map.jpg），請修改下方路徑
+    const MAP_IMG_CANDIDATES = ["./mbot-map.jpg", "./mbot-map.png"];
+
+    const ZONES = [
+      {
+        title: "起點關卡：A、B 車出發區 與 C 車出發區",
+        points: [
+          "確認 mBot 啟動前的位置與車頭朝向，搭配循線感測器切入主路線。",
+          "執行出發提示聲光，確認感測器數值在場地光線下運作正常。"
+        ]
+      },
+      {
+        title: "花圃關卡：牽牛花／鬱金香栽種區與暫放區",
+        points: [
+          "沿循線軌道前往對應區域，運用超音波感測器控制停靠距離。",
+          "抵達指定區塊後觸發音效與 LED 燈光，完成栽種／暫放關卡提示。"
+        ]
+      },
+      {
+        title: "飼料關卡：紅、綠、藍飼料暫放區 與 紅、綠色飼料放置區",
+        points: [
+          "依關卡指定路線移動與辨識位置，注意轉彎半徑與前進速度搭配。",
+          "結合距離判斷與聲光回饋，標示飼料關卡任務達成。"
+        ]
+      },
+      {
+        title: "生態關卡：小雞野放 A／B／C 區 與 大樹／小樹栽種、大樹暫放區",
+        points: [
+          "整合循線走位、超音波避障／定位與聲光演出，完成指定生態關卡操練。",
+          "若偏離或未觸發，回頭檢查感測器閾值、轉向角度與積木條件順序。"
+        ]
+      }
+    ];
+
+    let currentZone = 0;
+
+    function initLogo() {
+      const box = document.getElementById("logoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function initMapImage() {
+      const frame = document.getElementById("mapFrame");
+      const placeholder = document.getElementById("mapPlaceholder");
+      if (!frame || !MAP_IMG_CANDIDATES.length) return;
+
+      let idx = 0;
+      const img = document.createElement("img");
+      img.alt = "五下 mBot 實際操練地圖";
+
+      img.onload = () => {
+        if (placeholder) placeholder.remove();
+      };
+
+      img.onerror = () => {
+        idx += 1;
+        if (idx < MAP_IMG_CANDIDATES.length) {
+          img.src = MAP_IMG_CANDIDATES[idx];
+        } else {
+          img.remove();
+        }
+      };
+
+      frame.prepend(img);
+      img.src = MAP_IMG_CANDIDATES[idx];
+    }
+
+    function renderZone() {
+      const z = ZONES[currentZone];
+      document.getElementById("zoneDetail").innerHTML = `
+        <h3>${z.title}</h3>
+        <ul>${z.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+
+    document.getElementById("zoneButtons").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-zone]");
+      if (!btn) return;
+      currentZone = Number(btn.dataset.zone);
+      document.querySelectorAll("#zoneButtons .btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderZone();
+    });
+
+    initLogo();
+    initMapImage();
+    renderZone();
+  </script>
+</body>
+</html>
