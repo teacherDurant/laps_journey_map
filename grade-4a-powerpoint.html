@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四上任務｜Powerpoint × 學科團隊報告｜龍安國小資訊旅程地圖</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .pill.blue { background: #DBEAFE; }
+    .pill.pink { background: var(--accent-pink); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      font-weight: 900;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+    .btn.green { background: var(--accent-green); }
+
+    .grid-main {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    /* 5 週互動時間軸 */
+    .week-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .week-detail {
+      background: #FFFBEB;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .week-detail h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .week-detail ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .week-detail li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* 學科與分工互動模擬器 */
+    .subject-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .role-card {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px;
+      background: #F4F4F5;
+    }
+
+    .role-card.focus { background: #DCFCE7; }
+
+    .role-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .role-card span {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* 歷屆成果發表影片區 */
+    .yt-box {
+      background: #FEF9C3;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .yt-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-box" id="logoBox">
+          <span class="logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="pill">四上主題</span>
+            <span class="pill blue">Powerpoint</span>
+            <span class="pill pink">5～6 人分組發表</span>
+          </div>
+          <h1>Powerpoint × 學科團隊報告</h1>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./index.html">← 回旅程首頁</a>
+        <a class="btn primary" href="./grade-4b-kodu.html">下一站：四下 Kodu →</a>
+      </div>
+    </header>
+
+    <div class="grid-main">
+      <div>
+        <!-- 互動式週次任務導覽 -->
+        <section class="panel">
+          <h2>📅 互動式課程時程（3～4 週訓練 + 1 週成果發表）</h2>
+          <p>結合課本進行 PowerPoint 基礎教學，再透過分組合作完成學科報告。點選下方週次查看該階段的任務重點：</p>
+
+          <div class="week-tabs" id="weekTabs">
+            <button class="btn active" type="button" data-week="0">第 1 週：基礎暖身與分組</button>
+            <button class="btn" type="button" data-week="1">第 2 週：蒐集資料與目錄</button>
+            <button class="btn" type="button" data-week="2">第 3 週：簡報排版與順稿</button>
+            <button class="btn" type="button" data-week="3">第 4 週：彩排驗收與互動</button>
+            <button class="btn" type="button" data-week="4">第 5 週：期末成果發表</button>
+          </div>
+
+          <div class="week-detail" id="weekDetail"></div>
+        </section>
+
+        <!-- 互動式學科選擇與 5~6 人分工模擬 -->
+        <section class="panel">
+          <h2>🧩 學科挑選與 5～6 人團隊分工預覽</h2>
+          <p>每組 5～6 人，挑選國、英、數、社、自其中一科作為報告主題，並分配核心任務：</p>
+
+          <div class="subject-row" id="subjectRow">
+            <button class="btn active" type="button" data-subj="國語">國語</button>
+            <button class="btn" type="button" data-subj="英語">英語</button>
+            <button class="btn" type="button" data-subj="數學">數學</button>
+            <button class="btn" type="button" data-subj="社會">社會</button>
+            <button class="btn" type="button" data-subj="自然">自然</button>
+          </div>
+
+          <div class="role-cards" id="roleCards"></div>
+        </section>
+      </div>
+
+      <div>
+        <!-- 任務總覽與標籤 -->
+        <section class="panel">
+          <h2>🎯 四上核心任務重點</h2>
+          <div class="tag-row">
+            <span class="tag">資訊</span>
+            <span class="tag">團隊</span>
+            <span class="tag">美感</span>
+            <span class="tag">颱風</span>
+            <span class="tag">社自</span>
+          </div>
+          <p><strong>小組編制：</strong>每組 5～6 人，依專長分配「蒐集資料」、「簡報製作」、「上台報告」三大任務。</p>
+          <p><strong>訓練與發表：</strong>約 3～4 週進行課本 PPT 操作與團隊排練，第 5 週進行上台成果發表。</p>
+        </section>
+
+        <!-- 歷屆成果發表影片串連 -->
+        <section class="panel">
+          <h2>🎬 歷屆成果發表影片觀摩</h2>
+          <div class="yt-box">
+            <p style="margin:0 0 8px; color:var(--ink); font-weight:700;">
+              參考學長姐的報告呈現方式（如自然生態、英文句型、體育規則等主題與台下互動）：
+            </p>
+            <div class="yt-links">
+              <a class="btn primary" href="https://www.youtube.com/watch?v=WF9K7VKvVUY&list=PL0-Un9Ybh0JOfJ_UIEJFYt_q6GDsm1qsi&index=1" target="_blank" rel="noopener noreferrer">
+                ▶ 觀看四上成果發表影片（播放清單第 1 部）
+              </a>
+              <a class="btn" href="https://www.youtube.com/playlist?list=PL0-Un9Ybh0JOfJ_UIEJFYt_q6GDsm1qsi" target="_blank" rel="noopener noreferrer">
+                📺 開啟完整成果發表播放清單
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜四上 Powerpoint × 學科團隊報告</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+
+    const WEEKS = [
+      {
+        title: "第 1 週：PPT 基礎教學 ＋ 5～6 人分組定題",
+        points: [
+          "帶入課本進行 PowerPoint 基礎操作：新增投影片、版面配置、文字方塊與圖片插入。",
+          "完成 5～6 人分組，選定想報告的學科（國、英、數、社、自）與具體單元／主題。",
+          "初步分配「蒐集資料」、「簡報製作」、「上台報告」角色。"
+        ]
+      },
+      {
+        title: "第 2 週：課本與資料蒐集 ＋ 簡報目錄規劃",
+        points: [
+          "聚焦學科核心概念，整理出清楚的簡報目錄（例如：主題介紹、重點內容、生活中的例子、小結）。",
+          "挑選清晰、與主題相關的圖片與重點字詞，避免直接整段複製課文。"
+        ]
+      },
+      {
+        title: "第 3 週：簡報版面製作 ＋ 口頭報告順稿",
+        points: [
+          "簡報製作組員統一字體大小、配色與圖文位置，保持版面整齊易讀。",
+          "上台報告組員搭配投影片練習念稿，確認每一頁講解的衔接與語速。"
+        ]
+      },
+      {
+        title: "第 4 週：完整彩排驗收 ＋ 台下互動設計",
+        points: [
+          "進行限時完整演練，檢查字數是否過多、圖片是否清楚、轉場是否順暢。",
+          "設計簡單的問答或示範橋段，讓台下同學也能一起參與。"
+        ]
+      },
+      {
+        title: "第 5 週：期末成果發表會",
+        points: [
+          "各組依序上台完成團隊報告，展現分工合作與簡報表達成果。",
+          "觀摩其他組別亮點，並記錄值得學習的排版或台風技巧。"
+        ]
+      }
+    ];
+
+    const SUBJECT_EXAMPLES = {
+      "國語": "可聚焦課文重點、成語或修辭應用，搭配生活例子說明。",
+      "英語": "可整理單元核心單字、句型對話與情境造句，搭配清楚發音與互動問答。",
+      "數學": "可拆解圖形、單位換算或解題步驟，用圖表與範例讓大家看懂算理。",
+      "社會": "可結合家鄉特色、生活規範或議題探討，呈現背景、影響與行動建議。",
+      "自然": "可介紹生態環境、天氣現象或實驗觀察，用條列重點與圖片呈現原理。"
+    };
+
+    let currentWeek = 0;
+    let currentSubj = "國語";
+
+    function initLogo() {
+      const box = document.getElementById("logoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function renderWeek() {
+      const w = WEEKS[currentWeek];
+      const el = document.getElementById("weekDetail");
+      el.innerHTML = `
+        <h3>${w.title}</h3>
+        <ul>${w.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+
+    function renderRoles() {
+      const hint = SUBJECT_EXAMPLES[currentSubj] || "";
+      const cards = document.getElementById("roleCards");
+      cards.innerHTML = `
+        <div class="role-card focus">
+          <strong>🔍 蒐集資料（1～2 人）</strong>
+          <span>負責${currentSubj}課本重點與素材整理。${hint}</span>
+        </div>
+        <div class="role-card">
+          <strong>🖥️ 簡報製作（2 人）</strong>
+          <span>負責 PowerPoint 目錄、圖文排版與重點精簡，讓觀眾一眼看懂。</span>
+        </div>
+        <div class="role-card">
+          <strong>🎤 上台報告（2 人）</strong>
+          <span>負責口語表達、台風與時間掌握，並帶領台下互動提問。</span>
+        </div>
+      `;
+    }
+
+    document.getElementById("weekTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-week]");
+      if (!btn) return;
+      currentWeek = Number(btn.dataset.week);
+      document.querySelectorAll("#weekTabs .btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderWeek();
+    });
+
+    document.getElementById("subjectRow").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-subj]");
+      if (!btn) return;
+      currentSubj = btn.dataset.subj;
+      document.querySelectorAll("#subjectRow .btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderRoles();
+    });
+
+    initLogo();
+    renderWeek();
+    renderRoles();
+  </script>
+</body>
+</html>
