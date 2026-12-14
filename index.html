@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>龍安國小各年級資訊旅程地圖｜Laps Journey Map</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex: 1 1 540px;
+    }
+
+    .school-logo-wrap {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      border: var(--border);
+      border-radius: 16px;
+      background: var(--accent-yellow);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .school-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    .school-logo-fallback {
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.15;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .badge.school { background: #DBEAFE; }
+    .badge.pink { background: var(--accent-pink); }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.8vw, 36px);
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+
+    .creator-meta {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+
+    .map-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .stage-card {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grade-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent-yellow);
+    }
+
+    .tool-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #E0E7FF;
+    }
+
+    .stage-card h2 {
+      margin: 10px 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .stage-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 2px dashed #D4D4D8;
+      gap: 8px;
+    }
+
+    .mission-hint {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-brand">
+        <div class="school-logo-wrap" id="schoolLogoBox">
+          <span class="school-logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div class="badge-row">
+            <span class="badge school">龍安國小</span>
+            <span class="badge">各年級旅程地圖</span>
+            <span class="badge pink">互動式任務導覽</span>
+          </div>
+          <h1>資訊課各年級學習旅程地圖</h1>
+          <p>串聯不同年級與學期的資訊課程主題與任務，點選關卡即可進入專屬互動教學分頁，了解這學期要挑戰什麼任務。</p>
+          <div class="creator-meta">🏫 龍安國小資訊課程｜✨ 創作者：teacherDurant</div>
+        </div>
+      </div>
+      <a class="btn" href="./index.html">← 回 Scratch 教學工坊</a>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-group" id="gradeFilterGroup">
+        <button class="btn active" data-grade="全部">全部學期</button>
+        <button class="btn" data-grade="四年級">四年級</button>
+        <button class="btn" data-grade="五年級">五年級</button>
+        <button class="btn" data-grade="六年級">六年級</button>
+      </div>
+      <div class="filter-group" id="tagFilterGroup">
+        <button class="btn active" data-tag="全部">全部能力</button>
+        <button class="btn" data-tag="程式">程式</button>
+        <button class="btn" data-tag="邏輯">邏輯</button>
+        <button class="btn" data-tag="美感">美感</button>
+        <button class="btn" data-tag="團隊">團隊</button>
+      </div>
+    </div>
+
+    <main class="map-grid" id="journeyGrid"></main>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜各年級資訊旅程地圖</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+
+    // 各年級／學期旅程資料（後續可依你補充的任務細節持續豐富）
+    const JOURNEY_STAGES = [
+      {
+        gradeLabel: "四上主題",
+        gradeGroup: "四年級",
+        tool: "Powerpoint",
+        title: "Powerpoint × 學科團隊報告",
+        tags: ["資訊", "團隊", "美感", "颱風", "社自"],
+        summary: "任務細節待補充：結合學科主題與團隊分工，學習簡報排版、重點呈現與口頭報告。",
+        missionStatus: "互動分頁已預留",
+        url: "./grade-4a-powerpoint.html"
+      },
+      {
+        gradeLabel: "四下主題",
+        gradeGroup: "四年級",
+        tool: "Kodu",
+        title: "Kodu × 台灣地形圖製作",
+        tags: ["資訊", "程式", "邏輯", "社會", "地理"],
+        summary: "任務細節待補充：認識地形起伏與空間概念，透過 Kodu 建構立體地形與互動規則。",
+        missionStatus: "互動分頁已預留",
+        url: "./grade-4b-kodu.html"
+      },
+      {
+        gradeLabel: "五上主題",
+        gradeGroup: "五年級",
+        tool: "Scratch",
+        title: "Scratch × 程式能力認證",
+        tags: ["資訊", "程式", "邏輯", "數學", "英文"],
+        summary: "任務細節待補充：運用坐標、迴圈、條件判斷與變數解決問題，挑戰程式能力認證任務。",
+        missionStatus: "互動分頁已預留",
+        url: "./grade-5a-scratch.html"
+      },
+      {
+        gradeLabel: "五下主題",
+        gradeGroup: "五年級",
+        tool: "Mbot",
+        title: "Mbot × 道安小教室",
+        tags: ["資訊", "工程", "邏輯", "分類", "手作", "道安", "團隊"],
+        summary: "任務細節待補充：结合機器人控制與交通安全情境，打造互動式道安宣導或闖關任務。",
+        missionStatus: "互動分頁已預留",
+        url: "./grade-5b-mbot.html"
+      },
+      {
+        gradeLabel: "六上主題",
+        gradeGroup: "六年級",
+        tool: "CANVA",
+        title: "CANVA × 數位畢冊",
+        tags: ["資訊", "美感", "設計", "團隊"],
+        summary: "任務細節待補充：發揮視覺設計與團隊協作，規劃並製作屬於班級的數位畢業紀念冊。",
+        missionStatus: "互動分頁已預留",
+        url: "./grade-6a-canva.html"
+      },
+      {
+        gradeLabel: "六下主題",
+        gradeGroup: "六年級",
+        tool: "威力導演",
+        title: "威力導演 × 畢業影片主題",
+        tags: ["資訊", "剪輯", "美感", "設計", "團隊", "拍攝"],
+        summary: "任務細節待補充：從腳本拍攝、畫面剪輯到配樂字幕，完成畢業回顧影片任務。",
+        missionStatus: "互動分頁已預留",
+        url: "./grade-6b-powerdirector.html"
+      }
+    ];
+
+    let selectedGrade = "全部";
+    let selectedTag = "全部";
+
+    function initSchoolLogo() {
+      const box = document.getElementById("schoolLogoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function renderJourney() {
+      const grid = document.getElementById("journeyGrid");
+      const list = JOURNEY_STAGES.filter((item) => {
+        const matchGrade = selectedGrade === "全部" || item.gradeGroup === selectedGrade;
+        const matchTag = selectedTag === "全部" || item.tags.includes(selectedTag);
+        return matchGrade && matchTag;
+      });
+
+      grid.innerHTML = list.map((item) => `
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="grade-pill">${item.gradeLabel}</span>
+              <span class="tool-pill">${item.tool}</span>
+            </div>
+            <h2>${item.title}</h2>
+            <p>${item.summary}</p>
+            <div class="tag-list">
+              ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="stage-footer">
+            <span class="mission-hint">${item.missionStatus}</span>
+            <a class="btn primary" href="${item.url}">進入任務分頁 →</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("gradeFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-grade]");
+      if (!btn) return;
+      selectedGrade = btn.dataset.grade;
+      document.querySelectorAll("#gradeFilterGroup .btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderJourney();
+    });
+
+    document.getElementById("tagFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tag]");
+      if (!btn) return;
+      selectedTag = btn.dataset.tag;
+      document.querySelectorAll("#tagFilterGroup .btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderJourney();
+    });
+
+    initSchoolLogo();
+    renderJourney();
+  </script>
+</body>
+</html>
