@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四下任務｜Kodu × 台灣地形圖製作｜龍安國小資訊旅程地圖</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .pill.green { background: var(--accent-green); }
+    .pill.blue { background: #DBEAFE; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      font-weight: 900;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+    .btn.green { background: var(--accent-green); }
+
+    .layout-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4 / 5;
+      display: block;
+      margin: 0 auto;
+      border: var(--border);
+      border-radius: 12px;
+      background: #E0F2FE;
+    }
+
+    .controls-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px;
+      background: #F4F4F5;
+      text-align: center;
+    }
+
+    .stat-box.score { background: #FEF9C3; }
+    .stat-box.done { background: #DCFCE7; }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .landmark-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lm-item {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: #FFFDF7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .lm-item.visited {
+      background: #DCFCE7;
+    }
+
+    .kodu-rule {
+      background: #FFFBEB;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+
+    .kodu-rule ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .kodu-rule li { margin-bottom: 6px; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-box" id="logoBox">
+          <span class="logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="pill">四下主題</span>
+            <span class="pill green">Kodu 3D 地形</span>
+            <span class="pill blue">環島得分任務</span>
+          </div>
+          <h1>Kodu × 台灣地形圖製作</h1>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./grade-4a-powerpoint.html">← 四上 Powerpoint</a>
+        <a class="btn" href="./index.html">回旅程首頁</a>
+        <a class="btn primary" href="./grade-5a-scratch.html">下一站：五上 Scratch →</a>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <!-- 左側：可視化台灣地形與環島闖關模擬 -->
+      <section class="panel">
+        <h2>🗺️ 可視化台灣地形與環島任務模擬器</h2>
+        <p>結合課本 Kodu 基礎操作，建立台灣地形高度與環島路徑。你可以按「前進一段環島」或「自動環島示範」，觀察抵達名勝古蹟加分與完成環島的過程：</p>
+
+        <canvas id="taiwanCanvas" width="480" height="600"></canvas>
+
+        <div class="controls-row">
+          <button class="btn primary" id="stepBtn" type="button">▶ 前進下一站</button>
+          <button class="btn green" id="autoBtn" type="button">⟳ 自動環島示範</button>
+          <button class="btn" id="resetBtn" type="button">↺ 重設起點</button>
+        </div>
+      </section>
+
+      <!-- 右側：任務計分、古蹟清單與 Kodu 程式對照 -->
+      <div>
+        <section class="panel">
+          <h2>🏆 環島任務計分板</h2>
+          <div class="tag-row">
+            <span class="tag">資訊</span>
+            <span class="tag">程式</span>
+            <span class="tag">邏輯</span>
+            <span class="tag">社會</span>
+            <span class="tag">地理</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box score">
+              <div class="stat-label">目前得分</div>
+              <div class="stat-val" id="scoreVal">0 分</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">已訪古蹟</div>
+              <div class="stat-val" id="visitedVal">0 / 4</div>
+            </div>
+            <div class="stat-box done">
+              <div class="stat-label">環島狀態</div>
+              <div class="stat-val" id="lapVal">進行中</div>
+            </div>
+          </div>
+
+          <div class="landmark-list" id="landmarkList"></div>
+
+          <div class="kodu-rule">
+            <strong>🎮 Kodu 任務程式概念對照</strong>
+            <ul>
+              <li><strong>地形與動線</strong>：用地形筆刷做出中央山脈與海岸線，沿著環島路線擺放名勝古蹟物件。</li>
+              <li><strong>抵達古蹟加分</strong>：<code>WHEN</code> 角色碰到／靠近指定古蹟 <code>DO</code> 分數增加（建議搭配「只加一次」條件，避免重複加分）。</li>
+              <li><strong>環島一圈完成</strong>：走完環島各站並回到起點或達成所有地標，觸發「環島成功」提示。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜四下 Kodu × 台灣地形圖製作</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+
+    // 環島航點（依順時針繞行台灣示意，含 4 個名勝古蹟地標）
+    const WAYPOINTS = [
+      { x: 255, y: 85, label: "北端起點", landmark: null, points: 0 },
+      { x: 355, y: 175, label: "東北角／龜山島視角", landmark: "🏮 淡水紅毛城／老街地標", points: 20 },
+      { x: 335, y: 365, label: "東部海岸線", landmark: "⛰️ 太魯閣／清水斷崖地標", points: 30 },
+      { x: 255, y: 525, label: "南端國境之南", landmark: "🏛️ 鵝鑾鼻／恆春古城地標", points: 25 },
+      { x: 150, y: 345, label: "西部嘉南平原", landmark: "🏯 安平古堡／赤崁樓地標", points: 25 },
+      { x: 255, y: 85, label: "回到北端起點", landmark: null, points: 0 }
+    ];
+
+    const LANDMARKS = WAYPOINTS.filter((w) => w.landmark);
+
+    const canvas = document.getElementById("taiwanCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let wpIndex = 0;
+    let score = 0;
+    let visitedSet = new Set();
+    let completedLap = false;
+    let autoTimer = null;
+
+    function initLogo() {
+      const box = document.getElementById("logoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function renderLandmarksUI() {
+      const list = document.getElementById("landmarkList");
+      list.innerHTML = LANDMARKS.map((lm, idx) => {
+        const done = visitedSet.has(idx);
+        return `
+          <div class="lm-item ${done ? "visited" : ""}">
+            <span>${done ? "✓" : "○"} ${lm.landmark}</span>
+            <span>+${lm.points} 分</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("scoreVal").textContent = `${score} 分`;
+      document.getElementById("visitedVal").textContent = `${visitedSet.size} / ${LANDMARKS.length}`;
+      document.getElementById("lapVal").textContent = completedLap ? "✓ 已完賽" : "進行中";
+    }
+
+    function drawMap() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 海洋背景
+      ctx.fillStyle = "#BAE6FD";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 台灣島輪廓（可視化地形示意）
+      ctx.beginPath();
+      ctx.moveTo(255, 72);
+      ctx.quadraticCurveTo(335, 115, 365, 215);
+      ctx.quadraticCurveTo(355, 355, 295, 480);
+      ctx.quadraticCurveTo(262, 542, 245, 535);
+      ctx.quadraticCurveTo(195, 465, 152, 355);
+      ctx.quadraticCurveTo(138, 235, 195, 130);
+      ctx.quadraticCurveTo(222, 85, 255, 72);
+      ctx.closePath();
+      ctx.fillStyle = "#BBF7D0";
+      ctx.strokeStyle = "#18181B";
+      ctx.lineWidth = 3;
+      ctx.fill();
+      ctx.stroke();
+
+      // 中央山脈高地示意
+      ctx.beginPath();
+      ctx.moveTo(272, 145);
+      ctx.quadraticCurveTo(302, 265, 258, 435);
+      ctx.quadraticCurveTo(232, 310, 272, 145);
+      ctx.fillStyle = "#FDE68A";
+      ctx.fill();
+
+      ctx.fillStyle = "#18181B";
+      ctx.font = "bold 13px sans-serif";
+      ctx.fillText("中央山脈（高地形）", 218, 275);
+      ctx.fillStyle = "#166534";
+      ctx.fillText("沿海／平原", 155, 235);
+
+      // 環島路線
+      ctx.beginPath();
+      WAYPOINTS.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = "#2563EB";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 名勝古蹟站點
+      let lmCounter = 0;
+      WAYPOINTS.forEach((pt) => {
+        if (!pt.landmark) return;
+        const isDone = visitedSet.has(lmCounter);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+        ctx.fillStyle = isDone ? "#22C55E" : "#FACC15";
+        ctx.strokeStyle = "#18181B";
+        ctx.lineWidth = 2.5;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#18181B";
+        ctx.font = "bold 12px sans-serif";
+        const labelX = pt.x > 250 ? pt.x + 14 : pt.x - 125;
+        ctx.fillText(pt.landmark, Math.max(12, Math.min(330, labelX)), pt.y + 4);
+        lmCounter += 1;
+      });
+
+      // 玩家角色
+      const cur = WAYPOINTS[wpIndex];
+      ctx.beginPath();
+      ctx.arc(cur.x, cur.y, 14, 0, Math.PI * 2);
+      ctx.fillStyle = "#FB923C";
+      ctx.strokeStyle = "#18181B";
+      ctx.lineWidth = 3;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText("Kodu", cur.x - 13, cur.y + 4);
+
+      if (completedLap) {
+        ctx.fillStyle = "rgba(34, 197, 94, 0.92)";
+        ctx.fillRect(60, 20, 360, 36);
+        ctx.strokeStyle = "#18181B";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(60, 20, 360, 36);
+        ctx.fillStyle = "#18181B";
+        ctx.font = "bold 15px sans-serif";
+        ctx.fillText("🎉 台灣環島一圈完成！總分：" + score + " 分", 92, 43);
+      }
+    }
+
+    function nextStep() {
+      if (wpIndex < WAYPOINTS.length - 1) {
+        wpIndex += 1;
+      } else {
+        wpIndex = 1;
+        completedLap = false;
+      }
+
+      const pt = WAYPOINTS[wpIndex];
+      if (pt.landmark) {
+        const idx = LANDMARKS.findIndex((l) => l.landmark === pt.landmark);
+        if (idx !== -1 && !visitedSet.has(idx)) {
+          visitedSet.add(idx);
+          score += pt.points;
+        }
+      }
+
+      if (wpIndex === WAYPOINTS.length - 1 && visitedSet.size === LANDMARKS.length) {
+        completedLap = true;
+      }
+
+      renderLandmarksUI();
+      drawMap();
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        document.getElementById("autoBtn").textContent = "⟳ 自動環島示範";
+      }
+    }
+
+    document.getElementById("stepBtn").addEventListener("click", () => {
+      stopAuto();
+      nextStep();
+    });
+
+    document.getElementById("autoBtn").addEventListener("click", () => {
+      if (autoTimer) {
+        stopAuto();
+        return;
+      }
+      document.getElementById("autoBtn").textContent = "❚❚ 停止示範";
+      autoTimer = setInterval(() => {
+        nextStep();
+        if (completedLap) stopAuto();
+      }, 900);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      stopAuto();
+      wpIndex = 0;
+      score = 0;
+      visitedSet = new Set();
+      completedLap = false;
+      renderLandmarksUI();
+      drawMap();
+    });
+
+    initLogo();
+    renderLandmarksUI();
+    drawMap();
+  </script>
+</body>
+</html>
