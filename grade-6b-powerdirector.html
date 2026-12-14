@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六下任務｜威力導演 × 畢業影片主題｜龍安國小資訊旅程地圖</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent-blue: #2563EB;
+      --accent-yellow: #FACC15;
+      --accent-pink: #F472B6;
+      --accent-green: #22C55E;
+      --accent-orange: #FB923C;
+      --border: 3px solid #18181B;
+      --shadow: 5px 5px 0px #18181B;
+      --shadow-sm: 3px 3px 0px #18181B;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#D4D4D8 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .pill.pink { background: var(--accent-pink); }
+    .pill.blue { background: #DBEAFE; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      font-weight: 900;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.active { background: var(--accent-yellow); }
+    .btn.primary { background: var(--accent-blue); color: #FFFFFF; }
+    .btn.green { background: var(--accent-green); }
+
+    .layout-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-box {
+      background: #FFFBEB;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .step-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .step-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .step-box li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .theme-box {
+      background: #FEF9C3;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .theme-banner {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+    }
+
+    .theme-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .theme-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-form input {
+      flex: 1 1 200px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #FFFDF7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .check-item.done { background: #DCFCE7; }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #18181B;
+      cursor: pointer;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #FEF3C7;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .site-footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-box" id="logoBox">
+          <span class="logo-fallback">龍安<br/>國小</span>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="pill">六下主題</span>
+            <span class="pill pink">威力導演</span>
+            <span class="pill blue">畢業影片製作</span>
+          </div>
+          <h1>威力導演 × 畢業影片主題</h1>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./grade-6a-canva.html">← 六上 CANVA</a>
+        <a class="btn" href="./index.html">回旅程首頁</a>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <div>
+        <!-- 互動式剪輯學習步驟 -->
+        <section class="panel">
+          <h2>?? 威力導演基礎操作與影片製作流程</h2>
+          <p>透過課本操作練習剪輯基礎，再依當屆畢業影片主題完成後製。點選下方步驟查看重點：</p>
+
+          <div class="step-tabs" id="stepTabs">
+            <button class="btn active" type="button" data-step="0">1. 課本基礎與剪裁</button>
+            <button class="btn" type="button" data-step="1">2. 當屆主題與素材</button>
+            <button class="btn" type="button" data-step="2">3. 字幕、轉場與配樂</button>
+            <button class="btn" type="button" data-step="3">4. 試看調整與匯出</button>
+          </div>
+
+          <div class="step-box" id="stepBox"></div>
+        </section>
+
+        <!-- 後製檢核清單 -->
+        <section class="panel">
+          <h2>? 畢業影片完成前檢核</h2>
+          <p>匯出最終畢業影片前，逐項檢查畫面、文字與聲音是否到位：</p>
+          <div class="checklist" id="checklist"></div>
+        </section>
+      </div>
+
+      <div>
+        <!-- 任務重點與標籤 -->
+        <section class="panel">
+          <h2>?? 六下核心任務重點</h2>
+          <div class="tag-row">
+            <span class="tag">資訊</span>
+            <span class="tag">剪輯</span>
+            <span class="tag">美感</span>
+            <span class="tag">設計</span>
+            <span class="tag">團隊</span>
+            <span class="tag">拍攝</span>
+          </div>
+          <p><strong>課本基礎：</strong>透過課本練習威力導演剪輯、轉場、字幕與音樂配置。</p>
+          <p><strong>期末主軸：</strong>製作畢業影片，並依<strong>每一屆不同的畢業影片主題</strong>彈性調整內容與風格。</p>
+        </section>
+
+        <!-- 當屆畢業影片主題設定器 -->
+        <section class="panel">
+          <h2>??? 本屆畢業影片主題設定（每屆可彈性更換）</h2>
+          <div class="theme-box">
+            <div class="theme-banner" id="currentThemeBanner">目前設定主題：乘著微風迎向未來</div>
+            <div class="theme-presets" id="themePresets">
+              <button class="btn" type="button" data-preset="乘著微風迎向未來">乘著微風迎向未來</button>
+              <button class="btn" type="button" data-preset="六年時光冒險記">六年時光冒險記</button>
+              <button class="btn" type="button" data-preset="築夢起飛?畢業快樂">築夢起飛?畢業快樂</button>
+            </div>
+            <div class="theme-form">
+              <input id="customThemeInput" type="text" placeholder="輸入本屆畢業影片主題..." />
+              <button class="btn green" id="saveThemeBtn" type="button">更新主題</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>龍安國小</strong>｜六下 威力導演 × 畢業影片主題</div>
+      <div>創作者：<strong>teacherDurant</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHOOL_LOGO_URL = "./longan-logo.png";
+    const THEME_KEY = "laps_journey_6b_theme_v1";
+
+    const STEPS = [
+      {
+        title: "步驟一：課本基礎操作與片段剪裁",
+        points: [
+          "跟著課本熟悉威力導演匯入媒體、時間軸軌道配置與片段分割／修剪。",
+          "練習刪除多餘或晃動畫面，留下最能表達主題的精華片段。"
+        ]
+      },
+      {
+        title: "步驟二：對齊當屆畢業影片主題與素材整理",
+        points: [
+          "每一屆的畢業影片主題不同，先確認本屆主題精神與敘事順序。",
+          "將照片、錄影素材依章節或回憶段落分類，避免時間軸混亂。"
+        ]
+      },
+      {
+        title: "步驟三：加入轉場、字幕與背景音樂",
+        points: [
+          "在片段銜接處加上自然合適的轉場效果，避免過度花俏干擾畫面。",
+          "放入片頭、章節或人物／事件說明字幕，並搭配契合氛圍的音樂與音量調整。"
+        ]
+      },
+      {
+        title: "步驟四：完整試看與成品匯出",
+        points: [
+          "從頭到尾完整播放一次，檢查字幕錯字、轉場卡頓與音樂突然爆音。",
+          "確認無誤後匯出影片檔案，完成六下畢業影片製作。"
+        ]
+      }
+    ];
+
+    const CHECK_ITEMS = [
+      "已確認當屆畢業影片主題，並讓畫面與故事方向扣緊主題",
+      "完成片段剪裁與轉場銜接，畫面節奏流暢不拖泥帶水",
+      "字幕清楚易讀、無錯別字，且不遮擋重要人物或畫面",
+      "背景音樂與人聲／音效音量平衡，完成影片匯出檢查"
+    ];
+
+    let currentStep = 0;
+    let checkedSet = new Set();
+
+    function initLogo() {
+      const box = document.getElementById("logoBox");
+      if (!box || !SCHOOL_LOGO_URL) return;
+      const img = document.createElement("img");
+      img.src = SCHOOL_LOGO_URL;
+      img.alt = "龍安國小 LOGO";
+      img.onerror = () => img.remove();
+      box.innerHTML = "";
+      box.appendChild(img);
+    }
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || "乘著微風迎向未來";
+      document.getElementById("currentThemeBanner").textContent = `目前設定主題：${saved}`;
+      document.getElementById("customThemeInput").value = saved;
+    }
+
+    function setTheme(val) {
+      const clean = String(val || "").trim();
+      if (!clean) return;
+      localStorage.setItem(THEME_KEY, clean);
+      loadTheme();
+    }
+
+    function renderStep() {
+      const s = STEPS[currentStep];
+      document.getElementById("stepBox").innerHTML = `
+        <h3>${s.title}</h3>
+        <ul>${s.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById("checklist");
+      wrap.innerHTML = CHECK_ITEMS.map((text, idx) => {
+        const done = checkedSet.has(idx);
+        return `
+          <label class="check-item ${done ? "done" : ""}">
+            <input type="checkbox" data-chk="${idx}" ${done ? "checked" : ""} />
+            <span>${text}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("stepTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-step]");
+      if (!btn) return;
+      currentStep = Number(btn.dataset.step);
+      document.querySelectorAll("#stepTabs .btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderStep();
+    });
+
+    document.getElementById("themePresets").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-preset]");
+      if (!btn) return;
+      setTheme(btn.dataset.preset);
+    });
+
+    document.getElementById("saveThemeBtn").addEventListener("click", () => {
+      setTheme(document.getElementById("customThemeInput").value);
+    });
+
+    document.getElementById("checklist").addEventListener("change", (e) => {
+      const input = e.target.closest("input[type='checkbox'][data-chk]");
+      if (!input) return;
+      const idx = Number(input.dataset.chk);
+      if (input.checked) checkedSet.add(idx);
+      else checkedSet.delete(idx);
+      renderChecklist();
+    });
+
+    initLogo();
+    loadTheme();
+    renderStep();
+    renderChecklist();
+  </script>
+</body>
+</html>
